@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Getting ready to talk about a research study</title>
+<style>
+:root{
+  --bg:#F2F5F7; --card:#FFFFFF; --ink:#14212B; --ink2:#44525E; --line:#C8D2D9;
+  --go:#0F5C55; --go-ink:#FFFFFF; --hi:#FFE27A; --hi-ink:#3A2E00; --warn-bg:#FFF4D6; --warn-ink:#5A4300; --focus:#1F6FB5;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E161C; --card:#17232C; --ink:#EAF0F4; --ink2:#A8B6C1; --line:#33444F;
+    --go:#58C9BC; --go-ink:#06201D; --hi:#5C4B09; --hi-ink:#FFE9A6; --warn-bg:#3A2E08; --warn-ink:#FFE9A6; --focus:#7DB9EE; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E161C; --card:#17232C; --ink:#EAF0F4; --ink2:#A8B6C1; --line:#33444F;
+  --go:#58C9BC; --go-ink:#06201D; --hi:#5C4B09; --hi-ink:#FFE9A6; --warn-bg:#3A2E08; --warn-ink:#FFE9A6; --focus:#7DB9EE; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:19px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--hi)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+.wrap{max-width:600px;margin:0 auto;padding:0 18px 150px}
+.pin{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--hi);color:var(--hi-ink);margin:0 -18px;padding:10px 18px;font-weight:700;font-size:1.02rem;line-height:1.35}
+.demo{background:var(--warn-bg);color:var(--warn-ink);font-size:.82rem;line-height:1.4;padding:8px 12px;border-radius:6px;margin:14px 0 0}
+.where{font-size:.95rem;color:var(--ink2);margin:22px 0 4px}
+h1{font-family:var(--serif);font-size:1.75rem;line-height:1.2;margin:0 0 14px;font-weight:700}
+h2{font-family:var(--serif);font-size:1.3rem;line-height:1.25;margin:26px 0 8px;font-weight:700}
+p{margin:0 0 14px;max-width:34em}
+.step[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 12px}
+.card h3{font-size:1rem;margin:0 0 4px;color:var(--ink2);font-weight:700}
+.card p{margin:0}
+.card.choice{border-left:8px solid var(--hi)}
+.opts{display:grid;gap:10px;margin:0 0 8px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;min-height:56px}
+.opt[aria-pressed="true"]{border-color:var(--go);box-shadow:inset 6px 0 0 var(--go);font-weight:700}
+.hint{font-size:.95rem;color:var(--ink2)}
+.link{background:none;border:0;padding:8px 0;color:var(--go);text-decoration:underline;cursor:pointer;font-weight:700}
+.qlist{list-style:none;margin:0 0 12px;padding:0}
+.qlist li{margin:0 0 10px}
+.q{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;min-height:56px}
+.q input{width:26px;height:26px;margin:2px 0 0;flex:none;accent-color:var(--go)}
+.q:has(input:checked){border-color:var(--go)}
+.add{display:flex;gap:10px;flex-wrap:wrap}
+.add input{flex:1 1 220px;min-width:0;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--card)}
+.pad{background:var(--card);border:1px solid var(--line);border-top:8px solid var(--hi);border-radius:4px;padding:16px 20px 12px;margin:0 0 16px}
+.pad h2{margin:0 0 6px;font-size:1.25rem}
+.pad ol{margin:0;padding-left:1.5em}
+.pad li{padding:10px 0 10px 4px;border-bottom:1px dashed var(--line)}
+.pad li:last-child{border-bottom:0}
+.pad .empty{color:var(--ink2);margin:6px 0}
+.step>h1:first-child{margin-top:22px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px))}
+.bar div{max-width:600px;margin:0 auto;display:flex;gap:12px}
+.btn{flex:1;background:var(--go);color:var(--go-ink);border:2px solid var(--go);border-radius:10px;padding:14px 16px;font-weight:700;cursor:pointer;min-height:56px}
+.btn.back{flex:0 0 auto;background:var(--card);color:var(--ink);border-color:var(--line);font-weight:400}
+.btn.wide{display:block;width:100%;margin:0 0 10px}
+.btn.plain{background:var(--card);color:var(--ink);border-color:var(--line)}
+.status{min-height:1.5em;font-size:.95rem;color:var(--ink2)}
+.small{font-size:.9rem;color:var(--ink2)}
+a{color:var(--go)}
+details{margin:26px 0 0;font-size:.9rem;color:var(--ink2)}
+details select{margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--card);max-width:100%}
+@media (min-width:700px){body{font-size:20px}.wrap{padding-top:10px}}
+@media print{.bar,.demo,details,.btn,.link,.status{display:none!important}.pin{position:static}body{background:#fff}.wrap{padding-bottom:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="pin" role="note">Joining a study is always your choice.</div>
+  <p class="demo">Demonstration page. The wording was drafted by AI and has not yet been reviewed by clinicians or patients. Not for use with real patients.</p>
+
+  <section class="step" id="s-start">
+    <p class="where">From your cancer care team</p>
+    <h1>Your doctor may talk with you about a research study</h1>
+    <p>At your next visit, your doctor may bring up a research study as one of your options.</p>
+    <p>This page helps you get ready for that talk. It takes about 3 minutes.</p>
+    <div class="card choice"><p>You can say no to a study, or stop at any time. Your care stays the same either way.</p></div>
+    <p class="hint">This page was prepared with an AI tool using wording approved by the cancer center.</p>
+  </section>
+
+  <section class="step" id="s-choices" hidden>
+    <p class="where">Step 1 of 3</p>
+    <h1>How would you like this explained?</h1>
+    <p class="hint">Answer what you like. You can skip any of these.</p>
+    <h2 id="q-len">Short version or more detail?</h2>
+    <div class="opts" data-key="len" role="group" aria-labelledby="q-len">
+      <button type="button" class="opt" data-val="short">Short version</button>
+      <button type="button" class="opt" data-val="detail">More detail</button>
+    </div>
+    <h2 id="q-mat">What matters most to you right now?</h2>
+    <div class="opts" data-key="matters" role="group" aria-labelledby="q-mat">
+      <button type="button" class="opt" data-val="safety">Whether it is safe</button>
+      <button type="button" class="opt" data-val="involves">What it would involve</button>
+      <button type="button" class="opt" data-val="doctor">What my doctor thinks</button>
+    </div>
+    <h2 id="q-comp">Would you like to bring someone to the visit?</h2>
+    <div class="opts" data-key="comp" role="group" aria-labelledby="q-comp">
+      <button type="button" class="opt" data-val="yes">Yes</button>
+      <button type="button" class="opt" data-val="no">No</button>
+    </div>
+  </section>
+
+  <section class="step" id="s-study" hidden>
+    <p class="where">Step 2 of 3</p>
+    <h1>About the study</h1>
+    <button type="button" class="btn plain wide" id="listen" hidden>Read this to me</button>
+    <div id="cards"></div>
+    <button type="button" class="link" id="more"></button>
+  </section>
+
+  <section class="step" id="s-questions" hidden>
+    <p class="where">Step 3 of 3</p>
+    <h1>Questions you may want to ask</h1>
+    <p id="qintro">Tick the ones you want to bring to your visit.</p>
+    <ul class="qlist" id="qlist"></ul>
+    <h2><label for="own">Add your own question</label></h2>
+    <div class="add">
+      <input type="text" id="own" maxlength="140" autocomplete="off">
+      <button type="button" class="btn back" id="addq">Add</button>
+    </div>
+    <p class="status" id="addstatus" role="status"></p>
+  </section>
+
+  <section class="step" id="s-list" hidden>
+    <h1>You are ready</h1>
+    <p>Show this list to your doctor, or read from it during your visit.</p>
+    <div class="pad">
+      <h2>My questions</h2>
+      <ol id="mylist"></ol>
+      <p class="empty" id="mylistempty" hidden>No questions picked. That is fine. You can still ask anything at your visit.</p>
+    </div>
+    <p id="compline" hidden>You are welcome to bring a family member or friend to this visit.</p>
+    <button type="button" class="btn plain wide" id="print">Print my questions</button>
+    <button type="button" class="btn plain wide" id="save" hidden>Save my questions as a file</button>
+    <p class="status" id="savestatus" role="status"></p>
+    <div class="card"><p>This page does not mean you are in the study. Your doctor needs to check a few more things first.</p></div>
+    <div class="card"><p>Questions before your visit? Call <a href="tel:+18005276266">1-800-KARMANOS (1-800-527-6266)</a>.</p></div>
+    <button type="button" class="link" id="restart">Change my answers</button>
+  </section>
+
+  <details>
+    <summary>Demonstration settings</summary>
+    <label>Study shown on this page<br>
+      <select id="trial">
+        <option value="T1">CCTG-PR26: adding docetaxel to hormone treatment</option>
+        <option value="T2">2026-008: early study of IDE034</option>
+        <option value="T3">2026-010: early study of BL-M14D1</option>
+      </select>
+    </label>
+    <p class="small">In the real tool the study is set by the care team after a likely match. Answers on this page are kept only in this browser.</p>
+  </details>
+</div>
+
+<div class="bar"><div>
+  <button type="button" class="btn back" id="back">Back</button>
+  <button type="button" class="btn" id="next">Start</button>
+</div></div>
+
+<script>
+(function(){
+"use strict";
+var CONTENT={
+ T1:{simple:{what:"The study is testing whether adding a chemotherapy medicine called docetaxel to your hormone treatment helps men live longer.",
+             who:"It is for men whose prostate cancer has spread, who have been on hormone treatment for 6 to 12 months, and whose PSA has not gone as low as hoped. You may fit. Your doctor will check.",
+             diff:"A computer decides by chance who gets docetaxel added and who keeps the same treatment. Docetaxel is given through a vein and has side effects."},
+     detail:{what:"This phase 3 study compares two approaches for prostate cancer that has spread and still responds to hormone therapy: continuing hormone therapy with a second hormone medicine, or adding docetaxel chemotherapy to it. The main question is whether adding docetaxel improves survival.",
+             who:"It enrolls men who have had 6 to 12 months of hormone therapy and at least 4 months of the second hormone medicine, and whose PSA is still 0.2 or higher. Your records suggest you may qualify. Your doctor will confirm, and some tests may need repeating.",
+             diff:"Participants are assigned by chance to one of the two groups. Docetaxel is given by infusion and can cause side effects such as low blood counts, tiredness, and numbness in the hands or feet."}},
+ T2:{simple:{what:"This is an early study of a new medicine called IDE034. The main goal is to learn whether it is safe and what dose to use.",
+             who:"It is for people whose cancer has grown after at least one treatment and whose tumor shows two markers. A stored sample of your tumor would be tested. You may fit. Your doctor will check.",
+             diff:"Everyone in the study gets the new medicine. Doctors do not yet know how well it works. Early studies usually mean extra visits and blood tests."},
+     detail:{what:"This phase 1 study tests IDE034, an investigational drug, in adults with advanced solid tumors, including prostate cancer that no longer responds to hormone therapy. It first looks for a safe dose and then for early signs that the drug shrinks tumors.",
+             who:"It enrolls people whose cancer has progressed after at least one line of treatment and whose tumor shows both B7-H3 and PTK7 when stored tissue is tested. Disease that can be measured on scans is required.",
+             diff:"All participants receive IDE034. There is no comparison group, and benefit is not yet known. Expect additional visits and blood draws to check safety and drug levels."}},
+ T3:{simple:{what:"This is an early study of a new medicine called BL-M14D1. The main goal is to learn whether it is safe.",
+             who:"It is for people with a neuroendocrine cancer, including neuroendocrine prostate cancer, that has grown after at least one treatment. A heart scan is needed first. You may fit. Your doctor will check.",
+             diff:"Everyone in the study gets the new medicine. Doctors do not yet know how well it works. Early studies usually mean extra visits and blood tests."},
+     detail:{what:"This phase 1 study tests BL-M14D1, an investigational drug, in neuroendocrine cancers, including neuroendocrine prostate cancer. Its main goals are safety and tolerability, with early measures of tumor response.",
+             who:"It enrolls people whose disease has progressed after at least one line of standard treatment, with at least one tumor that can be measured on scans and heart pumping function of 50% or higher.",
+             diff:"All participants receive BL-M14D1. There is no comparison group, and benefit is not yet known. Expect additional visits and blood draws."}}
+};
+var CHOICE={simple:"Joining a study is always your choice. You can say no, or stop at any time, and your care stays the same.",detail:"Taking part is voluntary. You can decline or withdraw at any time, with no effect on your regular care."};
+var NOTYET={simple:"This page does not mean you are in the study. Your doctor needs to check a few more things first.",detail:"This is a preliminary match from your records, not an enrollment decision. The study team determines final eligibility."};
+var HEAD={what:"What the study is testing",who:"Who it is for",diff:"How it differs from your usual care",choice:"Your choice",notyet:"What happens next"};
+var QS={base:"What is this study trying to find out?",no:"What happens if I say no or change my mind?",side:"What are the side effects?",visits:"How many extra visits and tests would there be?",options:"What are my other options?",rec:"What would you recommend for me, and why?",who:"Who is this study meant to help?",data:"How will my information be used?"};
+var ORDER={safety:["side","no","options","base","rec","visits","who","data"],involves:["visits","options","side","base","no","rec","who","data"],doctor:["rec","options","side","base","no","visits","who","data"],"":["base","no","side","options","rec","visits","who","data"]};
+var STEPS=["start","choices","study","questions","list"];
+var S={trial:"T1",len:"",matters:"",comp:"",picked:[],own:[]};
+var KEY="study-visit-guide-v1";
+try{var saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&typeof saved==="object"){["trial","len","matters","comp"].forEach(function(k){if(typeof saved[k]==="string")S[k]=saved[k];});if(Array.isArray(saved.picked))S.picked=saved.picked.filter(function(x){return QS[x];});if(Array.isArray(saved.own))S.own=saved.own.filter(function(x){return typeof x==="string";}).slice(0,5);if(!CONTENT[S.trial])S.trial="T1";}}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function $(id){return document.getElementById(id);}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+var canSpeak=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window),speaking=false;
+function stopSpeaking(){if(canSpeak){window.speechSynthesis.cancel();}speaking=false;}
+function level(){return S.len==="detail"?"detail":"simple";}
+function studyOrder(){return S.matters==="safety"?["choice","what","diff","who","notyet"]:(S.matters==="involves"?["what","diff","who","choice","notyet"]:["choice","what","who","diff","notyet"]);}
+function studyText(k){var lv=level();return k==="choice"?CHOICE[lv]:(k==="notyet"?NOTYET[lv]:CONTENT[S.trial][lv][k]);}
+function current(){var h=(location.hash||"#start").slice(1);return STEPS.indexOf(h)<0?"start":h;}
+function go(step){if(speaking)stopSpeaking();if(current()===step)render();else location.hash="#"+step;}
+
+function renderChoices(){
+  Array.prototype.forEach.call(document.querySelectorAll(".opts"),function(g){
+    Array.prototype.forEach.call(g.querySelectorAll(".opt"),function(b){b.setAttribute("aria-pressed",S[g.dataset.key]===b.dataset.val?"true":"false");});
+  });
+}
+function renderStudy(){
+  var box=$("cards");box.textContent="";
+  studyOrder().forEach(function(k){var c=el("div","card"+(k==="choice"?" choice":""));c.appendChild(el("h3",null,HEAD[k]));c.appendChild(el("p",null,studyText(k)));box.appendChild(c);});
+  $("more").textContent=level()==="detail"?"Show me the short version":"Tell me more";
+  $("listen").hidden=!canSpeak;$("listen").textContent=speaking?"Stop reading":"Read this to me";
+}
+function renderQuestions(){
+  var ul=$("qlist");ul.textContent="";
+  var keys=ORDER[S.matters]||ORDER[""];if(level()==="simple")keys=keys.slice(0,5);
+  S.picked.forEach(function(k){if(keys.indexOf(k)<0)keys=keys.concat([k]);});
+  function row(text,checked,onchange){var li=el("li"),lab=el("label","q"),cb=el("input");cb.type="checkbox";cb.checked=checked;cb.addEventListener("change",function(){onchange(cb.checked);});lab.appendChild(cb);lab.appendChild(el("span",null,text));li.appendChild(lab);ul.appendChild(li);}
+  keys.forEach(function(k){row(QS[k],S.picked.indexOf(k)>=0,function(on){S.picked=S.picked.filter(function(x){return x!==k;});if(on)S.picked.push(k);persist();});});
+  S.own.forEach(function(t,i){row(t,true,function(on){if(!on){S.own.splice(i,1);persist();renderQuestions();}});});
+  $("qintro").textContent=S.comp==="yes"?"Tick the ones you and your companion want to bring to your visit.":"Tick the ones you want to bring to your visit.";
+}
+function myQuestions(){var keys=ORDER[S.matters]||ORDER[""];return keys.filter(function(k){return S.picked.indexOf(k)>=0;}).map(function(k){return QS[k];}).concat(S.own);}
+function renderList(){
+  var ol=$("mylist"),qs=myQuestions();ol.textContent="";qs.forEach(function(q){ol.appendChild(el("li",null,q));});
+  $("mylistempty").hidden=qs.length>0;$("compline").hidden=S.comp!=="yes";$("save").hidden=!qs.length;$("print").hidden=!qs.length||typeof window.print!=="function";
+}
+function render(){
+  var step=current(),i=STEPS.indexOf(step);
+  STEPS.forEach(function(s){$("s-"+s).hidden=(s!==step);});
+  $("trial").value=S.trial;
+  $("back").hidden=(i===0);
+  $("next").hidden=(step==="list");
+  $("next").textContent=step==="start"?"Start":(step==="choices"?(S.len||S.matters||S.comp?"Next":"Skip"):(step==="questions"?"See my list":"Next"));
+  if(step==="choices")renderChoices();if(step==="study")renderStudy();if(step==="questions")renderQuestions();if(step==="list")renderList();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",render);
+$("next").addEventListener("click",function(){var i=STEPS.indexOf(current());if(i<STEPS.length-1)go(STEPS[i+1]);});
+$("back").addEventListener("click",function(){var i=STEPS.indexOf(current());if(i>0)go(STEPS[i-1]);});
+Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){b.addEventListener("click",function(){var k=b.parentNode.dataset.key;S[k]=(S[k]===b.dataset.val)?"":b.dataset.val;persist();render();});});
+$("more").addEventListener("click",function(){S.len=level()==="detail"?"short":"detail";persist();if(speaking)stopSpeaking();renderStudy();});
+$("addq").addEventListener("click",function(){
+  var v=$("own").value.trim(),st=$("addstatus");
+  if(!v){st.textContent="Type your question first.";return;}
+  if(S.own.length>=5){st.textContent="You can add up to 5 of your own questions.";return;}
+  S.own.push(v);$("own").value="";st.textContent="Added to your list.";persist();renderQuestions();
+});
+$("own").addEventListener("input",function(){$("addstatus").textContent="";});
+$("own").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("addq").click();}});
+$("restart").addEventListener("click",function(){go("choices");});
+$("trial").addEventListener("change",function(){S.trial=$("trial").value;persist();render();});
+$("listen").addEventListener("click",function(){
+  if(!canSpeak)return;
+  if(speaking){stopSpeaking();renderStudy();return;}
+  var text=studyOrder().map(function(k){return HEAD[k]+". "+studyText(k);}).join(" ");
+  var u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=0.95;
+  u.onend=u.onerror=function(){speaking=false;if(current()==="study")renderStudy();};
+  speaking=true;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);renderStudy();
+});
+function listText(){var qs=myQuestions();return "My questions for my visit\n\n"+qs.map(function(q,i){return (i+1)+". "+q;}).join("\n")+"\n\nJoining a study is always your choice.\nQuestions before your visit? Call 1-800-KARMANOS (1-800-527-6266).\n";}
+$("save").addEventListener("click",function(){
+  try{var blob=new Blob([listText()],{type:"text/plain"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="my-questions.txt";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},2000);$("savestatus").textContent="Saved to your downloads.";}
+  catch(e){$("savestatus").textContent="This device could not save the file. You can show this screen at your visit.";}
+});
+$("print").addEventListener("click",function(){window.print();});
+window.addEventListener("pagehide",stopSpeaking);
+render();
+})();
+</script>
+</body>
+</html>
