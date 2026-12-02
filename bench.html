@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Trial screening bench</title>
+<title>Parley prototype</title>
 <style>
 :root{
   --paper:#EDF1F3; --sheet:#FFFFFF; --ink:#16293B; --ink-2:#4A5B6B; --rule:#C9D3DA; --rule-2:#E1E7EB;
@@ -115,6 +115,16 @@ details li{margin-bottom:5px}
 a{color:var(--focus)}
 .banner{background:var(--unk-bg);color:var(--unk);border:1px solid var(--unk);border-radius:4px;padding:8px 12px;margin:0 0 14px;font-size:.92rem;max-width:none}
 .prep{display:grid;grid-template-columns:290px minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.prep2{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+.rightcol{display:grid;gap:16px;min-width:0}
+.vers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ver{border:1px solid var(--rule);border-radius:6px;padding:10px 12px;background:var(--paper);min-width:0}
+.ver h3{font-size:.98rem;margin:0 0 2px}
+.vnote{font-size:.82rem;color:var(--ink-2);margin:0 0 8px}
+.ver .bubble{font-size:.86rem;line-height:1.4;padding:7px 9px;margin-bottom:6px}
+.assigned{font-weight:700;margin:6px 0 10px;font-size:.92rem}
+@media (max-width:1180px){.vers{grid-template-columns:1fr}}
+@media (max-width:860px){.prep2{grid-template-columns:1fr}}
 .sub{font-size:.9rem;margin:16px 0 6px}
 .phone{max-width:360px;border:1px solid var(--rule);border-radius:18px;padding:14px 12px;background:var(--paper)}
 .bubble{background:var(--sheet);border:1px solid var(--rule);border-radius:14px 14px 14px 4px;padding:10px 12px;margin-bottom:8px;font-size:.98rem;line-height:1.45}
@@ -134,8 +144,8 @@ a{color:var(--focus)}
 </head>
 <body>
 <header class="top">
-  <h1>Trial screening bench</h1>
-  <p>80 invented prostate cancer patients, three open Karmanos trials, and an answer key. No real patients.</p>
+  <h1>Parley</h1>
+  <p>Preparing patients and oncologists for clinical trial conversations. Prototype with 80 invented patients and three open Karmanos trials. No real patients.</p>
   <nav aria-label="Views">
     <a href="#screen" data-view="screen">Screen one patient</a>
     <a href="#batch" data-view="batch">Scores</a>
@@ -255,8 +265,8 @@ a{color:var(--focus)}
   </section>
 
   <section class="view" id="view-prepare" hidden>
-    <p class="banner">Illustration only. The patient wording below was drafted by AI for this demo and has not been reviewed by Karmanos clinicians or patients.</p>
-    <div class="prep">
+    <p class="banner">Illustration only. The patient wording, the questionnaire and the four profiles were drafted by AI for this demo. None has been reviewed by Karmanos clinicians or patients, and real profiles would be derived from patient data in Aim 1.</p>
+    <div class="prep2">
       <div class="pane">
         <h2>Who and which trial</h2>
         <div class="pad">
@@ -264,40 +274,40 @@ a{color:var(--focus)}
           <label class="field">Patient (only those the key lists as likely eligible or indeterminate)<select id="ppat"></select></label>
           <p class="note" id="pwhy"></p>
         </div>
-        <h2 style="border-top:1px solid var(--rule)">What the patient chose</h2>
+        <h2 style="border-top:1px solid var(--rule)">Profile questionnaire</h2>
         <div class="pad">
-          <p class="note">The patient is asked these directly. With no answers, he gets the standard version.</p>
+          <p class="note">Four questions the patient answers before the visit. He can skip them.</p>
           <div class="row" id="presets" style="margin-top:0"></div>
-          <label class="field">“Short version or more detail?”<select id="f-len"><option value="">No answer yet</option><option value="short">Short version</option><option value="detail">More detail</option></select></label>
-          <label class="field">“What matters most to you right now?”<select id="f-matters"><option value="">No answer yet</option><option value="safety">Whether it is safe</option><option value="involves">What it would involve</option><option value="doctor">What my doctor thinks</option></select></label>
-          <label class="field">“Would you like to bring someone to the visit?”<select id="f-comp"><option value="">No answer yet</option><option value="yes">Yes</option><option value="no">No</option></select></label>
-          <label class="field">How to reach him<select id="f-chan"><option value="text">Text message</option><option value="sheet">Printed sheet</option></select></label>
+          <div id="pquest"></div>
+          <p class="assigned" id="pprof"></p>
+          <label class="field">Coordinator override, after talking with the patient<select id="f-over"></select></label>
         </div>
-        <h2 style="border-top:1px solid var(--rule)">Set by a coordinator or navigator</h2>
+        <h2 style="border-top:1px solid var(--rule)">What the patient changed himself</h2>
         <div class="pad">
-          <label class="field">After talking with the patient<select id="f-staff"><option value="">Nothing noted</option><option value="doubts">He voiced doubts about research</option></select></label>
-        </div>
-      </div>
-      <div class="pane">
-        <h2>What the patient receives</h2>
-        <div class="pad">
-          <div id="pmsg"></div>
-          <p class="note" id="pmeta"></p>
-          <div class="row" style="margin:4px 0"><button class="btn ghost" id="pmore" type="button">Simulate: patient taps “Tell me more”</button></div>
-          <p class="status" id="plog" role="status"></p>
-          <h3 class="sub">Facts carried by every version</h3>
-          <ul class="facts" id="pfacts"></ul>
-          <p class="note">Change the choices and these facts stay. Only the order, length and suggested questions change.</p>
+          <label class="field">Length<select id="f-len"><option value="">No change</option><option value="short">Short version</option><option value="detail">More detail</option></select></label>
+          <label class="field">What matters most to him<select id="f-matters"><option value="">No change</option><option value="safety">Whether it is safe</option><option value="involves">What it would involve</option><option value="doctor">What his doctor thinks</option></select></label>
+          <label class="field">Bringing someone to the visit<select id="f-comp"><option value="">No change</option><option value="yes">Yes</option><option value="no">No</option></select></label>
         </div>
       </div>
-      <div class="pane">
-        <h2>What the oncologist receives</h2>
-        <div class="pad">
-          <div class="memo" id="pdoc"></div>
-          <h3 class="sub">After the visit</h3>
-          <div class="row" id="precord" style="margin-top:4px"></div>
-          <p class="status" id="precstatus" role="status"></p>
-          <div class="tablewrap"><table id="pvisits"></table></div>
+      <div class="rightcol">
+        <div class="pane">
+          <h2>Three versions of the patient preparation, as compared in Aim 2</h2>
+          <div class="pad">
+            <div class="vers" id="pvers"></div>
+            <p class="note" style="margin-top:10px">In the tool, the patient starts on the profile-matched version, and any change he makes replaces that setting.</p>
+            <h3 class="sub">Facts carried by every version</h3>
+            <ul class="facts" id="pfacts"></ul>
+          </div>
+        </div>
+        <div class="pane">
+          <h2>What the oncologist receives</h2>
+          <div class="pad">
+            <div class="memo" id="pdoc"></div>
+            <h3 class="sub">After the visit</h3>
+            <div class="row" id="precord" style="margin-top:4px"></div>
+            <p class="status" id="precstatus" role="status"></p>
+            <div class="tablewrap"><table id="pvisits"></table></div>
+          </div>
         </div>
       </div>
     </div>
@@ -325,7 +335,8 @@ a{color:var(--focus)}
     <ul>
       <li>It shows what happens after a likely match: a short note for the patient and a short note for the oncologist.</li>
       <li>Both are assembled by fixed rules from pre-written passages. No AI writes text at that step, so every version carries the same facts.</li>
-      <li>Nothing about the patient is guessed. With no answers he gets a standard version in plain language. His own answers to three short questions, anything a coordinator notes after talking with him, and what he taps then change the order, length and suggested questions.</li>
+      <li>Nothing about the patient is inferred from race, age or the chart. A short questionnaire that he can skip assigns one of four decision profiles, which sets the version he sees first. He can then change its length and focus, and a coordinator can change the profile after talking with him.</li>
+      <li>The view shows the three versions that Aim 2 would compare: standard, profile-matched and patient-steered. The four profiles and their questions are placeholders; real ones would be derived from patient data in Aim 1.</li>
       <li>The patient wording was drafted by AI for this demo and has not been reviewed by clinicians, coordinators or patients. Treat it as a placeholder for wording that would be written with them.</li>
       <li>Recorded visit outcomes are kept only until the page is reloaded.</li>
     </ul>
@@ -567,33 +578,54 @@ var COMMON={
 };
 var QS={base:"What is this study trying to find out?",no:"What happens if I say no or change my mind?",side:"What are the side effects?",visits:"How many extra visits and tests would there be?",options:"What are my other options?",rec:"What would you recommend for me, and why?",who:"Who is this study meant to help?",data:"How will my information be used?"};
 var COMPANION="You are welcome to bring a family member or friend to this visit.";
-var PRESETS=[["Nothing answered",{len:"",matters:"",comp:"",chan:"text",staff:""}],["Wants detail, asks about safety",{len:"detail",matters:"safety",comp:"no",chan:"sheet",staff:""}],["Short, wants the doctor’s view, bringing family",{len:"short",matters:"doctor",comp:"yes",chan:"text",staff:""}]];
+var PQ=[["trust","How do you feel about medical research studies?",[["doubts","I have doubts"],["unsure","I am not sure"],["open","I am open to them"]]],
+ ["role","When there is a treatment decision, what do you prefer?",[["doctor","My doctor’s recommendation"],["together","To decide together with my doctor"],["own","To decide on my own"]]],
+ ["advice","Whose advice matters most to you?",[["team","My care team"],["family","My family"],["peers","Other patients"]]],
+ ["info","How much information do you like?",[["basics","Just the basics"],["all","As much as possible"]]]];
+var PROFILES={
+ cautious:{name:"Cautious about research",set:{len:"short",matters:"",comp:""},tip:"He has doubts about research. Start with the fact that joining is his choice and that saying no will not change his care, then ask what worries him."},
+ family:{name:"Decides with family",set:{len:"short",matters:"",comp:"yes"},tip:"He relies on his family’s advice. Invite them into the conversation and allow time to talk it over at home."},
+ independent:{name:"Decides on his own",set:{len:"detail",matters:"involves",comp:""},tip:"He prefers to decide on his own. Give specifics and written information to take home, without pressing for an answer today."},
+ guided:{name:"Looks to the care team",set:{len:"short",matters:"doctor",comp:""},tip:"He looks to his care team. He wants your recommendation, with the reason."}
+};
+var PRESETS=[["Skipped the questionnaire",{trust:"",role:"",advice:"",info:""}],["Has doubts about research",{trust:"doubts",role:"doctor",advice:"peers",info:"basics"}],["Decides with family",{trust:"unsure",role:"together",advice:"family",info:"basics"}],["Wants every detail",{trust:"open",role:"own",advice:"team",info:"all"}]];
 var FACTS=["What the study tests","Who it is for","How it differs from usual care","Joining is a choice","Not yet an enrollment","Who to call","Prepared with AI"];
 var OUTCOMES=["Trial discussed and offered","Discussed, not offered","Not discussed","Not appropriate for this patient"];
-var PF={len:"",matters:"",comp:"",chan:"text",staff:""},VISITS=[],PLOG="";
+var PA={trust:"",role:"",advice:"",info:"",over:""},PF={len:"",matters:"",comp:""},VISITS=[];
 function prepPatients(t){return PTS.filter(function(p){return !(p.variant&&p.variant!=="base")&&p.key[t].label!=="ineligible";});}
-function prepParts(t){
-  var lv=PF.len==="detail"?"detail":"simple",c=CONTENT[t][lv],k=COMMON[lv];
+function scoredProfile(){if(PA.trust==="doubts")return "cautious";if(PA.advice==="family")return "family";if(PA.role==="own")return "independent";if(PA.trust||PA.role||PA.advice)return "guided";return "";}
+function activeProfile(){return PA.over||scoredProfile();}
+function prepSettings(mode){
+  var s={len:"",matters:"",comp:"",cautious:false},prof=activeProfile(),useProf=(mode==="matched"||mode==="tool"),useOwn=(mode==="steered"||mode==="tool");
+  if(useProf&&prof){var d=PROFILES[prof].set;s.len=d.len;s.matters=d.matters;s.comp=d.comp;s.cautious=(prof==="cautious");}
+  if(useProf&&PA.info)s.len=PA.info==="all"?"detail":"short";
+  if(useOwn)["len","matters","comp"].forEach(function(k){if(PF[k])s[k]=PF[k];});
+  return s;
+}
+function prepParts(t,s){
+  var lv=s.len==="detail"?"detail":"simple",c=CONTENT[t][lv],k=COMMON[lv];
   var body;
-  if(PF.staff==="doubts")body=[k.visit,k.choice,c.what,c.who,c.diff];
-  else if(PF.matters==="safety")body=[k.visit,k.choice,c.what,c.diff,c.who];
-  else if(PF.matters==="involves")body=[k.visit,c.what,c.diff,c.who,k.choice];
+  if(s.matters==="safety")body=[k.visit,k.choice,c.what,c.diff,c.who];
+  else if(s.matters==="involves")body=[k.visit,c.what,c.diff,c.who,k.choice];
   else body=[k.visit,k.choice,c.what,c.who,c.diff];
-  if(PF.comp==="yes")body.push(COMPANION);
+  if(s.comp==="yes")body.push(COMPANION);
   body.push(k.notyet);
   var qs;
-  if(PF.staff==="doubts")qs=[QS.no,QS.who,({safety:QS.side,involves:QS.visits,doctor:QS.rec})[PF.matters]||QS.data];
-  else if(PF.matters==="safety")qs=[QS.side,QS.no,QS.options];
-  else if(PF.matters==="involves")qs=[QS.visits,QS.options,QS.side];
-  else if(PF.matters==="doctor")qs=[QS.rec,QS.options,QS.side];
+  if(s.cautious)qs=[QS.no,QS.who,({safety:QS.side,involves:QS.visits,doctor:QS.rec})[s.matters]||QS.data];
+  else if(s.matters==="safety")qs=[QS.side,QS.no,QS.options];
+  else if(s.matters==="involves")qs=[QS.visits,QS.options,QS.side];
+  else if(s.matters==="doctor")qs=[QS.rec,QS.options,QS.side];
   else qs=[QS.base,QS.no,QS.side];
   if(lv==="detail"&&qs.indexOf(QS.base)<0)qs=[QS.base].concat(qs);
-  var lead=PF.comp==="yes"?"Questions you and your companion may want to ask:":"Questions you may want to ask:";
+  var lead=s.comp==="yes"?"Questions you and your companion may want to ask:":"Questions you may want to ask:";
   return {body:body,qlead:lead,qs:qs,tail:[COMMON.contact,COMMON.ai]};
 }
 function renderPrepare(){
   var ts=$("ptrial");if(!ts.options.length){["T1","T2","T3"].forEach(function(t){var o=el("option",null,t+"  "+TR[t].karmanos_trial_id+"  "+TR[t].short);o.value=t;ts.appendChild(o);});
-    PRESETS.forEach(function(x){var b=el("button","btn ghost",x[0]);b.type="button";b.addEventListener("click",function(){PF=JSON.parse(JSON.stringify(x[1]));PLOG="";renderPrepare();});$("presets").appendChild(b);});
+    PRESETS.forEach(function(x){var b=el("button","btn ghost",x[0]);b.type="button";b.addEventListener("click",function(){var a=x[1];PA={trust:a.trust,role:a.role,advice:a.advice,info:a.info,over:""};PF={len:"",matters:"",comp:""};renderPrepare();});$("presets").appendChild(b);});
+    PQ.forEach(function(q){var lab=el("label","field","“"+q[1]+"”"),sel=el("select");sel.id="q-"+q[0];var o0=el("option",null,"Skipped");o0.value="";sel.appendChild(o0);q[2].forEach(function(v){var o=el("option",null,v[1]);o.value=v[0];sel.appendChild(o);});
+      sel.addEventListener("change",function(){PA[q[0]]=sel.value;renderPrepare();});lab.appendChild(sel);$("pquest").appendChild(lab);});
+    var ov=$("f-over"),n0=el("option",null,"None");n0.value="";ov.appendChild(n0);Object.keys(PROFILES).forEach(function(k){var o=el("option",null,PROFILES[k].name);o.value=k;ov.appendChild(o);});
     OUTCOMES.forEach(function(o){var b=el("button","btn ghost",o);b.type="button";b.addEventListener("click",function(){VISITS.unshift({pid:S.pid,t:S.trial,o:o});$("precstatus").textContent="Recorded: "+o+".";renderVisits();});$("precord").appendChild(b);});}
   ts.value=S.trial;
   var list=prepPatients(S.trial),ps=$("ppat");ps.textContent="";
@@ -601,42 +633,52 @@ function renderPrepare(){
   list.forEach(function(p){var o=el("option",null,p.id+"  "+p.intent);o.value=p.id;ps.appendChild(o);});ps.value=S.pid;
   var p=BYID[S.pid],key=p.key[S.trial];
   $("pwhy").textContent="Answer key for this pair: "+WORD[key.label].toLowerCase()+". Preparation is sent only after a likely match, so patients listed as ineligible are left out.";
-  ["len","matters","comp","chan","staff"].forEach(function(f){$("f-"+f).value=PF[f];});$("plog").textContent=PLOG;
-  var parts=prepParts(S.trial),box=$("pmsg");box.textContent="";var n=0;
-  if(PF.chan==="text"){
-    var ph=el("div","phone");
-    parts.body.forEach(function(s){ph.appendChild(el("div","bubble",s));n+=s.length;});
-    var q=el("div","bubble");q.appendChild(el("b",null,parts.qlead));parts.qs.forEach(function(s){q.appendChild(el("div",null,"• "+s));n+=s.length;});ph.appendChild(q);
-    parts.tail.forEach(function(s){ph.appendChild(el("div","bubble",s));n+=s.length;});box.appendChild(ph);
-  }else{
-    var sh=el("div","sheet");sh.appendChild(el("p",null,"About a research study: "+CONTENT[S.trial].name)).style.fontWeight="600";
-    parts.body.forEach(function(s){sh.appendChild(el("p",null,s));n+=s.length;});
-    sh.appendChild(el("p",null,parts.qlead)).style.fontWeight="600";var ul=el("ul");parts.qs.forEach(function(s){ul.appendChild(el("li",null,s));n+=s.length;});sh.appendChild(ul);
-    parts.tail.forEach(function(s){sh.appendChild(el("p",null,s));n+=s.length;});box.appendChild(sh);
-  }
-  $("pmeta").textContent="About "+Math.round(n/5.5)+" words, "+(PF.chan==="text"?"sent as "+(parts.body.length+1+parts.tail.length)+" text messages.":"on one printed page.");
+  PQ.forEach(function(q){$("q-"+q[0]).value=PA[q[0]];});$("f-over").value=PA.over;
+  ["len","matters","comp"].forEach(function(f){$("f-"+f).value=PF[f];});
+  var prof=activeProfile(),scored=scoredProfile();
+  $("pprof").textContent=prof?("Assigned profile: "+PROFILES[prof].name+(PA.over?" (set by the coordinator"+(scored&&scored!==PA.over?"; the questionnaire gave “"+PROFILES[scored].name+"”":"")+")":"")):"No profile assigned. He starts on the standard version.";
+  var box=$("pvers");box.textContent="";
+  var own=PF.len||PF.matters||PF.comp;
+  [["standard","Standard","The same for every patient."],
+   ["matched","Profile-matched",prof?"Set by his profile: "+PROFILES[prof].name+".":"No profile, so this is the standard version."],
+   ["steered","Patient-steered",own?"The standard version with his own changes.":"He has changed nothing, so this is the standard version."]
+  ].forEach(function(v){
+    var parts=prepParts(S.trial,prepSettings(v[0])),card=el("div","ver"),n=0;
+    card.appendChild(el("h3",null,v[1]));card.appendChild(el("p","vnote",v[2]));
+    parts.body.forEach(function(x){card.appendChild(el("div","bubble",x));n+=x.length;});
+    var q=el("div","bubble");q.appendChild(el("b",null,parts.qlead));parts.qs.forEach(function(x){q.appendChild(el("div",null,"• "+x));n+=x.length;});card.appendChild(q);
+    parts.tail.forEach(function(x){card.appendChild(el("div","bubble",x));n+=x.length;});
+    card.appendChild(el("p","vnote","About "+Math.round(n/5.5)+" words."));box.appendChild(card);
+  });
   var fu=$("pfacts");fu.textContent="";FACTS.forEach(function(f){fu.appendChild(el("li",null,f));});
+  var sent=prepParts(S.trial,prepSettings("tool"));
   var m=$("pdoc");m.textContent="";
   m.appendChild(el("p",null,"Before the visit with patient "+p.id)).style.fontWeight="700";
   m.appendChild(el("p",null,"Likely eligible for "+TR[S.trial].karmanos_trial_id+" ("+TR[S.trial].nct_id+"): "+TR[S.trial].short+". Coordinator confirmation is pending."));
   var r=S.results[rkey(S.pid,S.trial,S.ver,$("tier").value)],src=r?r.ans:key.c;
   var unk=chartCrit(S.trial).filter(function(c){return src[c.criterion_id]==="unknown";});
   var clin=TR[S.trial].criteria.filter(function(c){return c.kind==="judgment";});
-  m.appendChild(el("div","lbl","To verify at the visit ("+(r?"from the AI screening run in this session":"from the answer key")+")"));
+  m.appendChild(el("div","lbl","To verify at the visit ("+(r?"from the AI screening results loaded in this session":"from the answer key")+")"));
   var ul2=el("ul");unk.forEach(function(c){ul2.appendChild(el("li",null,"Missing from the chart: "+c.text));});clin.forEach(function(c){ul2.appendChild(el("li",null,"Your judgment: "+c.text));});m.appendChild(ul2);
-  m.appendChild(el("div","lbl","What the patient told us"));
+  m.appendChild(el("div","lbl","How this patient decides ("+(PA.over?"profile set by the coordinator":"from his questionnaire")+")"));
+  var ulp=el("ul");
+  if(prof){ulp.appendChild(el("li",null,PROFILES[prof].name+". "+PROFILES[prof].tip));}
+  else ulp.appendChild(el("li",null,"He skipped the questionnaire, so he started on the standard version."));
+  m.appendChild(ulp);
+  m.appendChild(el("div","lbl","What he changed himself"));
   var tips=[];
   if(PF.len==="detail")tips.push("He asked for more detail: side effects, visit schedule and alternatives.");
   if(PF.len==="short")tips.push("He asked for the short version. Use plain words and explain any abbreviation.");
   if(PF.matters==="safety")tips.push("What matters most to him is whether it is safe.");
   if(PF.matters==="involves")tips.push("What matters most to him is what taking part would involve.");
-  if(PF.matters==="doctor")tips.push("What matters most to him is what you think. He wants your recommendation, with the reason.");
+  if(PF.matters==="doctor")tips.push("What matters most to him is what you think.");
   if(PF.comp==="yes")tips.push("He plans to bring someone. Include them in the conversation.");
-  if(!tips.length)tips.push("He has not answered the preference questions, so he was sent the standard version.");
+  if(PF.comp==="no")tips.push("He plans to come alone.");
+  if(!tips.length)tips.push("Nothing.");
   var ul3=el("ul");tips.forEach(function(x){ul3.appendChild(el("li",null,x));});m.appendChild(ul3);
-  if(PF.staff==="doubts"){m.appendChild(el("div","lbl","Noted by the coordinator"));var ul5=el("ul");ul5.appendChild(el("li",null,"He voiced doubts about research. Start with the fact that joining is his choice and that saying no will not change his care, then ask what worries him."));m.appendChild(ul5);}
   m.appendChild(el("div","lbl","He has been sent these questions to ask"));
-  var ul4=el("ul");parts.qs.forEach(function(s){ul4.appendChild(el("li",null,s));});m.appendChild(ul4);
+  var ul4=el("ul");sent.qs.forEach(function(x){ul4.appendChild(el("li",null,x));});m.appendChild(ul4);
+  m.appendChild(el("p","vnote","He was told that his answers are shared with his care team."));
   renderVisits();
 }
 function renderVisits(){
@@ -647,8 +689,8 @@ function renderVisits(){
 }
 $("ptrial").addEventListener("change",function(){S.trial=$("ptrial").value;S.sel=null;renderPrepare();});
 $("ppat").addEventListener("change",function(){S.pid=$("ppat").value;S.sel=null;renderPrepare();});
-["len","matters","comp","chan","staff"].forEach(function(f){$("f-"+f).addEventListener("change",function(){PF[f]=$("f-"+f).value;PLOG="";renderPrepare();});});
-$("pmore").addEventListener("click",function(){if(PF.len==="detail"){PLOG="He already has the detailed version.";}else{PF.len="detail";PLOG="Switched to the detailed version because the patient asked for more. Future notes for him start there.";}renderPrepare();});
+["len","matters","comp"].forEach(function(f){$("f-"+f).addEventListener("change",function(){PF[f]=$("f-"+f).value;renderPrepare();});});
+$("f-over").addEventListener("change",function(){PA.over=$("f-over").value;renderPrepare();});
 
 /* ---------- routing and wiring ---------- */
 function current(){var v=(location.hash||"#screen").slice(1);return ["screen","batch","prepare","about"].indexOf(v)<0?"screen":v;}

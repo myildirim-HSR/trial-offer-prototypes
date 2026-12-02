@@ -71,6 +71,10 @@ p{margin:0 0 14px;max-width:34em}
 .small{font-size:.9rem;color:var(--ink2)}
 a{color:var(--go)}
 details{margin:26px 0 0;font-size:.9rem;color:var(--ink2)}
+.steer{font-size:inherit;color:var(--ink);margin-top:10px}
+.steer,.steer *{box-sizing:border-box}
+.steer summary{font-weight:700;color:var(--go);text-decoration:underline;cursor:pointer;padding:8px 0}
+.steer h2{font-size:1.1rem;margin-top:16px}
 details select{margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--card);max-width:100%}
 @media (min-width:700px){body{font-size:20px}.wrap{padding-top:10px}}
 @media print{.bar,.demo,details,.btn,.link,.status{display:none!important}.pin{position:static}body{background:#fff}.wrap{padding-bottom:0}}
@@ -79,7 +83,7 @@ details select{margin-top:6px;padding:8px;border:1px solid var(--line);border-ra
 <body>
 <div class="wrap">
   <div class="pin" role="note">Joining a study is always your choice.</div>
-  <p class="demo">Demonstration page. The wording was drafted by AI and has not yet been reviewed by clinicians or patients. Not for use with real patients.</p>
+  <p class="demo">Demonstration page. The wording and the questions about you were drafted by AI and have not yet been reviewed by clinicians or patients. Not for use with real patients.</p>
 
   <section class="step" id="s-start">
     <p class="where">From your cancer care team</p>
@@ -90,10 +94,45 @@ details select{margin-top:6px;padding:8px;border:1px solid var(--line);border-ra
     <p class="hint">This page was prepared with an AI tool using wording approved by the cancer center.</p>
   </section>
 
-  <section class="step" id="s-choices" hidden>
+  <section class="step" id="s-you" hidden>
     <p class="where">Step 1 of 3</p>
-    <h1>How would you like this explained?</h1>
-    <p class="hint">Answer what you like. You can skip any of these.</p>
+    <h1>A few questions about you</h1>
+    <p class="hint">Your answers help us explain this in the way that suits you. You can skip any of them.</p>
+    <div class="card"><p>Your care team will see your answers, so they know how you like to talk things through.</p></div>
+    <h2 id="q-trust">How do you feel about medical research studies?</h2>
+    <div class="opts" data-key="trust" role="group" aria-labelledby="q-trust">
+      <button type="button" class="opt" data-val="doubts">I have doubts</button>
+      <button type="button" class="opt" data-val="unsure">I am not sure</button>
+      <button type="button" class="opt" data-val="open">I am open to them</button>
+    </div>
+    <h2 id="q-role">When there is a treatment decision, what do you prefer?</h2>
+    <div class="opts" data-key="role" role="group" aria-labelledby="q-role">
+      <button type="button" class="opt" data-val="doctor">My doctor’s recommendation</button>
+      <button type="button" class="opt" data-val="together">To decide together with my doctor</button>
+      <button type="button" class="opt" data-val="own">To decide on my own</button>
+    </div>
+    <h2 id="q-advice">Whose advice matters most to you?</h2>
+    <div class="opts" data-key="advice" role="group" aria-labelledby="q-advice">
+      <button type="button" class="opt" data-val="team">My care team</button>
+      <button type="button" class="opt" data-val="family">My family</button>
+      <button type="button" class="opt" data-val="peers">Other patients</button>
+    </div>
+    <h2 id="q-info">How much information do you like?</h2>
+    <div class="opts" data-key="info" role="group" aria-labelledby="q-info">
+      <button type="button" class="opt" data-val="basics">Just the basics</button>
+      <button type="button" class="opt" data-val="all">As much as possible</button>
+    </div>
+  </section>
+
+  <section class="step" id="s-study" hidden>
+    <p class="where">Step 2 of 3</p>
+    <h1>About the study</h1>
+    <button type="button" class="btn plain wide" id="listen" hidden>Read this to me</button>
+    <p class="hint" id="why" hidden>We arranged this page using your answers. You can change it at the bottom of the page.</p>
+    <div id="cards"></div>
+    <button type="button" class="link" id="more"></button>
+    <details class="steer">
+      <summary>Change how this is explained</summary>
     <h2 id="q-len">Short version or more detail?</h2>
     <div class="opts" data-key="len" role="group" aria-labelledby="q-len">
       <button type="button" class="opt" data-val="short">Short version</button>
@@ -110,14 +149,7 @@ details select{margin-top:6px;padding:8px;border:1px solid var(--line);border-ra
       <button type="button" class="opt" data-val="yes">Yes</button>
       <button type="button" class="opt" data-val="no">No</button>
     </div>
-  </section>
-
-  <section class="step" id="s-study" hidden>
-    <p class="where">Step 2 of 3</p>
-    <h1>About the study</h1>
-    <button type="button" class="btn plain wide" id="listen" hidden>Read this to me</button>
-    <div id="cards"></div>
-    <button type="button" class="link" id="more"></button>
+    </details>
   </section>
 
   <section class="step" id="s-questions" hidden>
@@ -195,46 +227,53 @@ var CHOICE={simple:"Joining a study is always your choice. You can say no, or st
 var NOTYET={simple:"This page does not mean you are in the study. Your doctor needs to check a few more things first.",detail:"This is a preliminary match from your records, not an enrollment decision. The study team determines final eligibility."};
 var HEAD={what:"What the study is testing",who:"Who it is for",diff:"How it differs from your usual care",choice:"Your choice",notyet:"What happens next"};
 var QS={base:"What is this study trying to find out?",no:"What happens if I say no or change my mind?",side:"What are the side effects?",visits:"How many extra visits and tests would there be?",options:"What are my other options?",rec:"What would you recommend for me, and why?",who:"Who is this study meant to help?",data:"How will my information be used?"};
-var ORDER={safety:["side","no","options","base","rec","visits","who","data"],involves:["visits","options","side","base","no","rec","who","data"],doctor:["rec","options","side","base","no","visits","who","data"],"":["base","no","side","options","rec","visits","who","data"]};
-var STEPS=["start","choices","study","questions","list"];
-var S={trial:"T1",len:"",matters:"",comp:"",picked:[],own:[]};
-var KEY="study-visit-guide-v1";
-try{var saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&typeof saved==="object"){["trial","len","matters","comp"].forEach(function(k){if(typeof saved[k]==="string")S[k]=saved[k];});if(Array.isArray(saved.picked))S.picked=saved.picked.filter(function(x){return QS[x];});if(Array.isArray(saved.own))S.own=saved.own.filter(function(x){return typeof x==="string";}).slice(0,5);if(!CONTENT[S.trial])S.trial="T1";}}catch(e){}
+var ORDER={safety:["side","no","options","base","rec","visits","who","data"],involves:["visits","options","side","base","no","rec","who","data"],doctor:["rec","options","side","base","no","visits","who","data"],"":["base","no","side","options","rec","visits","who","data"],cautious:["no","who","data","base","side","options","rec","visits"]};
+var PROFSET={cautious:{len:"short",matters:"",comp:""},family:{len:"short",matters:"",comp:"yes"},independent:{len:"detail",matters:"involves",comp:""},guided:{len:"short",matters:"doctor",comp:""}};
+var STEPS=["start","you","study","questions","list"];
+var S={trial:"T1",len:"",matters:"",comp:"",trust:"",role:"",advice:"",info:"",picked:[],own:[]};
+var KEY="study-visit-guide-v2";
+try{var saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&typeof saved==="object"){["trial","len","matters","comp","trust","role","advice","info"].forEach(function(k){if(typeof saved[k]==="string")S[k]=saved[k];});if(Array.isArray(saved.picked))S.picked=saved.picked.filter(function(x){return QS[x];});if(Array.isArray(saved.own))S.own=saved.own.filter(function(x){return typeof x==="string";}).slice(0,5);if(!CONTENT[S.trial])S.trial="T1";}}catch(e){}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function $(id){return document.getElementById(id);}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
 var canSpeak=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window),speaking=false;
 function stopSpeaking(){if(canSpeak){window.speechSynthesis.cancel();}speaking=false;}
-function level(){return S.len==="detail"?"detail":"simple";}
-function studyOrder(){return S.matters==="safety"?["choice","what","diff","who","notyet"]:(S.matters==="involves"?["what","diff","who","choice","notyet"]:["choice","what","who","diff","notyet"]);}
+function profile(){if(S.trust==="doubts")return "cautious";if(S.advice==="family")return "family";if(S.role==="own")return "independent";if(S.trust||S.role||S.advice)return "guided";return "";}
+function eff(){var p=profile(),d=p?PROFSET[p]:{len:"",matters:"",comp:""},e={len:d.len,matters:d.matters,comp:d.comp,cautious:p==="cautious"};
+  if(S.info)e.len=S.info==="all"?"detail":"short";
+  ["len","matters","comp"].forEach(function(k){if(S[k])e[k]=S[k];});return e;}
+function qkey(){var e=eff();return S.matters||(e.cautious?"cautious":e.matters);}
+function level(){return eff().len==="detail"?"detail":"simple";}
+function studyOrder(){var m=eff().matters;return m==="safety"?["choice","what","diff","who","notyet"]:(m==="involves"?["what","diff","who","choice","notyet"]:["choice","what","who","diff","notyet"]);}
 function studyText(k){var lv=level();return k==="choice"?CHOICE[lv]:(k==="notyet"?NOTYET[lv]:CONTENT[S.trial][lv][k]);}
 function current(){var h=(location.hash||"#start").slice(1);return STEPS.indexOf(h)<0?"start":h;}
 function go(step){if(speaking)stopSpeaking();if(current()===step)render();else location.hash="#"+step;}
 
 function renderChoices(){
   Array.prototype.forEach.call(document.querySelectorAll(".opts"),function(g){
-    Array.prototype.forEach.call(g.querySelectorAll(".opt"),function(b){b.setAttribute("aria-pressed",S[g.dataset.key]===b.dataset.val?"true":"false");});
+    Array.prototype.forEach.call(g.querySelectorAll(".opt"),function(b){var k=g.dataset.key,v=(k==="len"||k==="matters"||k==="comp")?eff()[k]:S[k];b.setAttribute("aria-pressed",v===b.dataset.val?"true":"false");});
   });
 }
 function renderStudy(){
   var box=$("cards");box.textContent="";
   studyOrder().forEach(function(k){var c=el("div","card"+(k==="choice"?" choice":""));c.appendChild(el("h3",null,HEAD[k]));c.appendChild(el("p",null,studyText(k)));box.appendChild(c);});
   $("more").textContent=level()==="detail"?"Show me the short version":"Tell me more";
+  $("why").hidden=!profile();renderChoices();
   $("listen").hidden=!canSpeak;$("listen").textContent=speaking?"Stop reading":"Read this to me";
 }
 function renderQuestions(){
   var ul=$("qlist");ul.textContent="";
-  var keys=ORDER[S.matters]||ORDER[""];if(level()==="simple")keys=keys.slice(0,5);
+  var keys=ORDER[qkey()]||ORDER[""];if(level()==="simple")keys=keys.slice(0,5);
   S.picked.forEach(function(k){if(keys.indexOf(k)<0)keys=keys.concat([k]);});
   function row(text,checked,onchange){var li=el("li"),lab=el("label","q"),cb=el("input");cb.type="checkbox";cb.checked=checked;cb.addEventListener("change",function(){onchange(cb.checked);});lab.appendChild(cb);lab.appendChild(el("span",null,text));li.appendChild(lab);ul.appendChild(li);}
   keys.forEach(function(k){row(QS[k],S.picked.indexOf(k)>=0,function(on){S.picked=S.picked.filter(function(x){return x!==k;});if(on)S.picked.push(k);persist();});});
   S.own.forEach(function(t,i){row(t,true,function(on){if(!on){S.own.splice(i,1);persist();renderQuestions();}});});
-  $("qintro").textContent=S.comp==="yes"?"Tick the ones you and your companion want to bring to your visit.":"Tick the ones you want to bring to your visit.";
+  $("qintro").textContent=eff().comp==="yes"?"Tick the ones you and your companion want to bring to your visit.":"Tick the ones you want to bring to your visit.";
 }
-function myQuestions(){var keys=ORDER[S.matters]||ORDER[""];return keys.filter(function(k){return S.picked.indexOf(k)>=0;}).map(function(k){return QS[k];}).concat(S.own);}
+function myQuestions(){var keys=ORDER[qkey()]||ORDER[""];return keys.filter(function(k){return S.picked.indexOf(k)>=0;}).map(function(k){return QS[k];}).concat(S.own);}
 function renderList(){
   var ol=$("mylist"),qs=myQuestions();ol.textContent="";qs.forEach(function(q){ol.appendChild(el("li",null,q));});
-  $("mylistempty").hidden=qs.length>0;$("compline").hidden=S.comp!=="yes";$("save").hidden=!qs.length;$("print").hidden=!qs.length||typeof window.print!=="function";
+  $("mylistempty").hidden=qs.length>0;$("compline").hidden=eff().comp!=="yes";$("save").hidden=!qs.length;$("print").hidden=!qs.length||typeof window.print!=="function";
 }
 function render(){
   var step=current(),i=STEPS.indexOf(step);
@@ -242,14 +281,14 @@ function render(){
   $("trial").value=S.trial;
   $("back").hidden=(i===0);
   $("next").hidden=(step==="list");
-  $("next").textContent=step==="start"?"Start":(step==="choices"?(S.len||S.matters||S.comp?"Next":"Skip"):(step==="questions"?"See my list":"Next"));
-  if(step==="choices")renderChoices();if(step==="study")renderStudy();if(step==="questions")renderQuestions();if(step==="list")renderList();
+  $("next").textContent=step==="start"?"Start":(step==="you"?(S.trust||S.role||S.advice||S.info?"Next":"Skip"):(step==="questions"?"See my list":"Next"));
+  if(step==="you")renderChoices();if(step==="study")renderStudy();if(step==="questions")renderQuestions();if(step==="list")renderList();
   window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",render);
 $("next").addEventListener("click",function(){var i=STEPS.indexOf(current());if(i<STEPS.length-1)go(STEPS[i+1]);});
 $("back").addEventListener("click",function(){var i=STEPS.indexOf(current());if(i>0)go(STEPS[i-1]);});
-Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){b.addEventListener("click",function(){var k=b.parentNode.dataset.key;S[k]=(S[k]===b.dataset.val)?"":b.dataset.val;persist();render();});});
+Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){b.addEventListener("click",function(){var k=b.parentNode.dataset.key;var steer=(k==="len"||k==="matters"||k==="comp");if(steer){S[k]=(eff()[k]===b.dataset.val&&S[k]===b.dataset.val)?"":b.dataset.val;}else{S[k]=(S[k]===b.dataset.val)?"":b.dataset.val;}persist();if(current()==="study"){renderStudy();}else render();});});
 $("more").addEventListener("click",function(){S.len=level()==="detail"?"short":"detail";persist();if(speaking)stopSpeaking();renderStudy();});
 $("addq").addEventListener("click",function(){
   var v=$("own").value.trim(),st=$("addstatus");
@@ -259,7 +298,7 @@ $("addq").addEventListener("click",function(){
 });
 $("own").addEventListener("input",function(){$("addstatus").textContent="";});
 $("own").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("addq").click();}});
-$("restart").addEventListener("click",function(){go("choices");});
+$("restart").addEventListener("click",function(){go("you");});
 $("trial").addEventListener("change",function(){S.trial=$("trial").value;persist();render();});
 $("listen").addEventListener("click",function(){
   if(!canSpeak)return;
